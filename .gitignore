@@ -1,0 +1,5 @@
+# 실행 이력 (런타임 생성 데이터 — 설정 아님)
+executions/
+
+# OS
+.DS_Store

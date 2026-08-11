@@ -1,0 +1,90 @@
+{
+  "id": "account_withdraw",
+  "domain": "계좌",
+  "task": "출금",
+  "name": "출금",
+  "description": "app_user_id로 사용자를 조회해 계좌 목록에서 출금 계좌를 고르고, 금액·비밀번호를 입력해 출금한다.",
+  "baseInputs": [
+    {
+      "kind": "MANUAL",
+      "key": "app_user_id",
+      "label": "앱 사용자 ID",
+      "valueType": "string"
+    },
+    {
+      "kind": "DEPENDENT_LOOKUP",
+      "key": "sec_user_id",
+      "label": "보안 사용자 ID",
+      "dependsOnKey": "app_user_id",
+      "lookupApiId": "c2c0e4ea9bb94008",
+      "displayFields": [
+        "name",
+        "sec_user_id"
+      ],
+      "valueField": "sec_user_id"
+    },
+    {
+      "kind": "DEPENDENT_COMBO",
+      "key": "accountNo",
+      "label": "출금 계좌",
+      "dependsOnKey": "sec_user_id",
+      "lookupApiId": "a61868d5e0775e84",
+      "labelField": "accountType",
+      "valueField": "accountNo"
+    },
+    {
+      "kind": "MANUAL",
+      "key": "amount",
+      "label": "출금 금액",
+      "valueType": "number"
+    },
+    {
+      "kind": "MANUAL",
+      "key": "password",
+      "label": "출금 비밀번호",
+      "valueType": "password"
+    }
+  ],
+  "steps": [
+    {
+      "id": "do_withdraw",
+      "order": 1,
+      "name": "계좌 출금",
+      "apiBinding": {
+        "catalogEntry": {
+          "department": "core",
+          "collectionFile": "d7a6c0f203f84533",
+          "itemPath": [
+            "계좌"
+          ],
+          "name": "계좌 출금"
+        },
+        "variableBindings": {
+          "accountNo": {
+            "kind": "USER_INPUT",
+            "inputKey": "accountNo"
+          },
+          "amount": {
+            "kind": "USER_INPUT",
+            "inputKey": "amount"
+          },
+          "password": {
+            "kind": "USER_INPUT",
+            "inputKey": "password"
+          }
+        }
+      },
+      "stopOnFailure": true,
+      "resultView": {
+        "mode": "TABLE",
+        "columns": [
+          "accountNo",
+          "status",
+          "withdrawnAmount",
+          "balanceAfter",
+          "reason"
+        ]
+      }
+    }
+  ]
+}
