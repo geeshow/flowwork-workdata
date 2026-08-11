@@ -3,7 +3,7 @@
   "domain": "계좌",
   "task": "출금",
   "name": "출금",
-  "description": "출금 설명 - 충돌 A안",
+  "description": "출금 설명 - 충돌 B안 (병합안 다르게)",
   "baseInputs": [
     {
       "kind": "MANUAL",
