@@ -3,7 +3,7 @@
   "domain": "계정",
   "task": "사용자조회",
   "name": "앱유저아이디조회",
-  "description": "앱유저 아이디를 이용해 사용자 정보를 조회한다",
+  "description": "앱유저 아이디를 이용해 사용자 정보를 조회한다.",
   "baseInputs": [
     {
       "kind": "MANUAL",
@@ -43,7 +43,9 @@
       },
       "workflowBinding": null,
       "branchCondition": null,
-      "stopOnFailure": false
+      "stopOnFailure": false,
+      "resultView": null,
+      "midInputs": null
     }
   ]
 }
