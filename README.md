@@ -1,4 +1,4 @@
-# flowwork-jobs
+# flowwork-workdata
 
 [flowwork](https://github.com/geeshow/flowwork)의 워크플로우 설정 데이터 저장소.
 소스코드와 설정 데이터를 분리해, 워크플로우·API 콜렉션 변경을 코드와 독립적으로 버전 관리합니다.
@@ -6,7 +6,7 @@
 ## 구조
 
 ```
-flowwork-jobs/
+flowwork-workdata/
 ├── workflows/           # 워크플로우 정의 — {도메인}/{업무}/{id}.json
 ├── api-collections/     # API 콜렉션 — {workspace}/{collection-id}.json
 ├── domains.json         # 도메인 → 팔레트 색상 id 매핑
@@ -19,7 +19,7 @@ flowwork 서버가 이 디렉토리를 데이터 경로로 사용하도록 `FLOW
 
 ```bash
 # flowwork/server/.env
-FLOWWORK_DATA_DIR=/path/to/flowwork-jobs
+FLOWWORK_DATA_DIR=/path/to/flowwork-workdata
 ```
 
 설정하지 않으면 서버는 기본값인 `flowwork/server/data`를 사용합니다.
