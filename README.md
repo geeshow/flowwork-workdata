@@ -13,6 +13,17 @@ flowwork-workdata/
 └── executions/          # 실행 이력 (.gitignore — 런타임 생성, 커밋하지 않음)
 ```
 
+## 브랜치 체계
+
+| 브랜치 | 역할 |
+|---|---|
+| `master` | **운영 데이터** — flowwork "워크플로우" 메뉴(실행)가 읽는 트리 |
+| `develop` | 편집 기준 — flowwork "편집" 메뉴의 기본 뷰, feature 머지 대상 |
+| `feature/*` | 수정 작업 — 편집 메뉴의 수정 모드에서 생성/커밋/머지 |
+
+flowwork 서버는 `{FLOWWORK_DATA_DIR}-edit` 경로에 develop/feature용 git worktree를
+자동 생성해 편집에 사용합니다. 운영 반영은 develop → master 병합으로 진행합니다.
+
 ## flowwork 서버 연결
 
 flowwork 서버가 이 디렉토리를 데이터 경로로 사용하도록 `FLOWWORK_DATA_DIR`를 설정합니다.
