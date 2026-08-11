@@ -3,7 +3,7 @@
   "domain": "계좌",
   "task": "출금",
   "name": "출금",
-  "description": "app_user_id로 사용자를 조회해 계좌 목록에서 출금 계좌를 고르고, 금액·비밀번호를 입력해 출금한다.",
+  "description": "app_user_id로 사용자를 조회해 계좌 목록에서 출금 계좌를 고르고, 금액·비밀번호를 입력해 출금한다. (편집 플로우 테스트)",
   "baseInputs": [
     {
       "kind": "MANUAL",
@@ -74,6 +74,8 @@
           }
         }
       },
+      "workflowBinding": null,
+      "branchCondition": null,
       "stopOnFailure": true,
       "resultView": {
         "mode": "TABLE",
@@ -84,7 +86,8 @@
           "balanceAfter",
           "reason"
         ]
-      }
+      },
+      "midInputs": null
     }
   ]
 }
