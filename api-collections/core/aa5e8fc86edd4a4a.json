@@ -1,0 +1,80 @@
+{
+  "id": "aa5e8fc86edd4a4a",
+  "name": "포인트",
+  "items": [
+    {
+      "type": "folder",
+      "name": "포인트",
+      "items": [
+        {
+          "type": "http",
+          "name": "포인트 잔액 조회",
+          "request": {
+            "method": "GET",
+            "url": "{{coreBaseUrl}}/users/{{app_user_id}}/points",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}",
+                "enabled": true,
+                "description": "인증 토큰 (Bearer)"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none"
+            },
+            "output": [
+              {
+                "name": "balance",
+                "label": "포인트 잔액"
+              },
+              {
+                "name": "expiringSoon",
+                "label": "소멸 예정"
+              }
+            ]
+          }
+        },
+        {
+          "type": "http",
+          "name": "포인트 지급",
+          "request": {
+            "method": "POST",
+            "url": "{{coreBaseUrl}}/users/{{app_user_id}}/points/grant",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}",
+                "enabled": true,
+                "description": "인증 토큰 (Bearer)"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\"amount\": {{amount}}, \"reason\": \"{{reason}}\"}"
+            },
+            "output": [
+              {
+                "name": "grantId",
+                "label": "지급 ID"
+              },
+              {
+                "name": "balance",
+                "label": "지급 후 잔액"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "environments": [],
+  "activeEnvironment": null
+}
