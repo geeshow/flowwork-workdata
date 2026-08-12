@@ -558,6 +558,19 @@
           }
         }
       ]
+    },
+    {
+      "type": "http",
+      "name": "헬스 체크",
+      "request": {
+        "method": "GET",
+        "url": "",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none"
+        }
+      }
     }
   ],
   "environments": [
