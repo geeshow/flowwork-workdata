@@ -567,7 +567,8 @@
         {
           "name": "coreBaseUrl",
           "value": "http://localhost:9100/core",
-          "enabled": true
+          "enabled": true,
+          "description": "코어 서버 주소"
         }
       ]
     }
